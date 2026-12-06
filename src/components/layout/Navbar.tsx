@@ -2,6 +2,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { primaryNav, sectionIds } from '../../data/content';
 import { useActiveSection } from '../../hooks/useActiveSection';
+import { onScrollFrame } from '../../utils/smoothScroll';
 import { Wordmark } from '../ui/BrandMark';
 import { Button } from '../ui/Button';
 import { MobileDrawer } from './MobileDrawer';
@@ -20,8 +21,6 @@ function overInk(probe: number): boolean {
 }
 
 export function Navbar({ onBookCall }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [inked, setInked] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -29,23 +28,21 @@ export function Navbar({ onBookCall }: NavbarProps) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30, restDelta: 0.001 });
 
+  // Paper/ink and transparent/opaque are written straight onto the header inside the scroll callback,
+  // so the flip lands on the very frame an ink band meets the header's bottom edge (no React render between).
   useEffect(() => {
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      setScrolled(window.scrollY > 24);
-      setInked(overInk((headerRef.current?.offsetHeight ?? 80) - 1));
+    const header = headerRef.current;
+    if (!header) return;
+    const sync = () => {
+      header.dataset.scrolled = String(window.scrollY > 24);
+      header.dataset.navTheme = overInk(header.offsetHeight - 1) ? 'ink' : 'paper';
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    sync();
+    const off = onScrollFrame(sync);
+    window.addEventListener('resize', sync);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      off();
+      window.removeEventListener('resize', sync);
     };
   }, []);
 
@@ -59,17 +56,14 @@ export function Navbar({ onBookCall }: NavbarProps) {
     onBookCall();
   };
 
-  // The open drawer is paper, so the masthead above it is too.
-  const theme = open ? 'light' : inked ? 'dark' : undefined;
-
   return (
     <header
       ref={headerRef}
-      data-theme={theme}
-      // Opaque once scrolled, and no colour transition: the paper/ink swap is a clean cut with no grey in between.
-      className={`masthead fixed inset-x-0 top-0 z-40 border-b ${
-        scrolled || open ? 'border-rule bg-surface' : 'border-transparent bg-transparent'
-      }`}
+      // The open drawer is paper, so the masthead above it is too (this outranks data-nav-theme="ink").
+      data-theme={open ? 'light' : undefined}
+      data-open={open}
+      // Opaque once scrolled or open, and no colour transition: the paper/ink swap is a clean cut.
+      className="masthead fixed inset-x-0 top-0 z-40 border-b border-transparent data-[open=true]:border-rule data-[open=true]:bg-surface data-[scrolled=true]:border-rule data-[scrolled=true]:bg-surface"
     >
       <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
         <a href="#home" aria-label="KriGenix, back to top" className="-m-2 p-2">

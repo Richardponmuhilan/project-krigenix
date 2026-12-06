@@ -2,7 +2,8 @@
 
 /*
  * Every colour is a typed custom property. Paper is the default; the Approach chapter, the footer, the
- * founder plate and the navbar (while it sits over ink) switch to the ink set with data-theme="dark".
+ * founder plate switch to the ink set with data-theme="dark"; the navbar, while it sits over ink, with
+ * data-nav-theme="ink", written straight to the DOM from the scroll callback.
  */
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #f2ede4; }
 @property --surface-2 { syntax: "<color>"; inherits: true; initial-value: #eae3d7; }
@@ -47,7 +48,8 @@
   --accent: #1c4ed8;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-nav-theme="ink"]:not([data-theme="light"]) {
   --surface: #121110;
   --surface-2: #1b1a18;
   --slip: #1e1c1a;

@@ -1,9 +1,10 @@
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { approach, type ApproachStage } from '../../data/content';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { inView, rise, stagger } from '../../utils/motion';
-import { scrollToTarget } from '../../utils/smoothScroll';
+import { onScrollFrame, scrollToTarget } from '../../utils/smoothScroll';
 import { Folio } from '../ui/Folio';
 import { Runs } from '../ui/Runs';
 import { Arrow } from '../ui/LinkMarks';
@@ -78,28 +79,52 @@ function Lookbook() {
   const trackRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
-  const [distance, setDistance] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
+  const distanceRef = useRef(0);
+  const currentRef = useRef(0);
   const [current, setCurrent] = useState(0);
 
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.0005 });
-  // Plate 1 starts on the left gutter; plate 4 ends flush with the right one.
-  const x = useTransform(smooth, (v) => -v * distance);
-
+  // Locked 1:1 to the scroll position. Lenis already eases the scroll, so there is no spring here, and the
+  // transforms are written straight to the DOM from the synchronous scroll callback: same frame, no React.
   useEffect(() => {
-    const measure = () => {
-      if (stripRef.current && frameRef.current) {
-        setDistance(Math.max(0, stripRef.current.scrollWidth - frameRef.current.clientWidth));
+    const track = trackRef.current;
+    const strip = stripRef.current;
+    const bar = barRef.current;
+    const frame = frameRef.current;
+    if (!track || !strip || !bar || !frame) return;
+
+    // From scroll events the plate index commits at once (only when it changes); on mount it renders normally.
+    const sync = (fromEvent = true) => {
+      const span = track.offsetHeight - window.innerHeight;
+      const progress = span > 0 ? Math.min(1, Math.max(0, -track.getBoundingClientRect().top / span)) : 0;
+      // Plate 1 starts on the left gutter; plate 4 ends flush with the right one.
+      strip.style.transform = `translate3d(${(-progress * distanceRef.current).toFixed(2)}px, 0, 0)`;
+      bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      const index = Math.round(progress * (count - 1));
+      if (index !== currentRef.current) {
+        currentRef.current = index;
+        if (fromEvent) flushSync(() => setCurrent(index));
+        else setCurrent(index);
       }
     };
-    measure();
-    const observer = new ResizeObserver(measure);
-    if (stripRef.current) observer.observe(stripRef.current);
-    if (frameRef.current) observer.observe(frameRef.current);
-    return () => observer.disconnect();
-  }, []);
+    const measure = (fromEvent = true) => {
+      distanceRef.current = Math.max(0, strip.scrollWidth - frame.clientWidth);
+      sync(fromEvent);
+    };
 
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setCurrent(Math.round(v * (count - 1))));
+    measure(false);
+    const off = onScrollFrame(() => sync());
+    const onResize = () => measure();
+    const observer = new ResizeObserver(onResize);
+    observer.observe(strip);
+    observer.observe(frame);
+    window.addEventListener('resize', onResize);
+    return () => {
+      off();
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
 
   /** Scrolls the window to the point in the track where plate `i` is in front. */
   const goTo = (i: number) => {
@@ -112,7 +137,7 @@ function Lookbook() {
   return (
     <section id="approach" aria-labelledby="approach-title" data-theme="dark" className="scroll-mt-0 bg-surface text-body">
       <div ref={trackRef} className="relative h-[340vh]">
-        <div className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-10">
+        <div className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-10 [contain:layout_style_paint]">
           <div className="container-page">
             <Header>
               <nav aria-label="Stages" className="flex items-center gap-1">
@@ -142,17 +167,17 @@ function Lookbook() {
 
           <div className="container-page">
             <div ref={frameRef}>
-              <motion.div ref={stripRef} className="flex gap-10 sm:gap-16" style={{ x }}>
+              <div ref={stripRef} className="flex gap-10 will-change-transform sm:gap-16">
                 {approach.stages.map((stage, i) => (
                   <Plate key={stage.numeral} stage={stage} index={i} active={i === current} />
                 ))}
-              </motion.div>
+              </div>
             </div>
           </div>
 
           <div className="container-page">
             <div aria-hidden="true" className="h-px bg-rule">
-              <motion.div className="h-px origin-left bg-accent" style={{ scaleX: smooth }} />
+              <div ref={barRef} className="h-px origin-left bg-accent [transform:scaleX(0)]" />
             </div>
             <p className="folio mt-3">
               Scroll vertically to read across <Arrow glyph="→" />
