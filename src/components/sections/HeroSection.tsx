@@ -66,15 +66,15 @@ export function HeroSection({ onBuildBrand }: HeroSectionProps) {
             </span>
           </motion.span>
           <motion.span className="block md:pl-[8%] lg:pl-[9%]" style={reduce ? undefined : { x: rightDrift }}>
-            <span className="block overflow-hidden pb-[0.12em]">
+            <span className="-mb-[0.2em] block overflow-hidden pb-[0.32em]">
               <motion.span className="block" {...settle(0.06)}>
                 {hero.lineTwo.lead}
                 <em className="relative inline-block">
                   {hero.lineTwo.emphasis}
-                  {/* A cobalt rule drawn under the emphasis once the cover has set. */}
+                  {/* A cobalt rule drawn under the emphasis once the cover has set, low enough to clear the y. */}
                   <motion.span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-[0.02em] h-[2px] origin-left bg-accent"
+                    className="absolute inset-x-0 -bottom-[0.14em] h-[2px] origin-left bg-accent"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.35 }}

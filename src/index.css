@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Every colour is a registered custom property, so a theme flip animates the values themselves:
- * the whole page turns from paper to ink at once, with no per-element transitions to keep in sync.
+ * Every colour is a typed custom property. Paper is the default; the Approach chapter, the footer, the
+ * founder plate and the navbar (while it sits over ink) switch to the ink set with data-theme="dark".
  */
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #f2ede4; }
 @property --surface-2 { syntax: "<color>"; inherits: true; initial-value: #eae3d7; }
@@ -47,7 +47,6 @@
   --accent: #1c4ed8;
 }
 
-:root[data-chapter-theme="dark"],
 [data-theme="dark"] {
   --surface: #121110;
   --surface-2: #1b1a18;
@@ -58,21 +57,6 @@
   --rule: rgb(242 237 228 / 0.16);
   --rule-strong: rgb(242 237 228 / 0.45);
   --accent: #4b83ff;
-}
-
-:root,
-[data-theme] {
-  transition:
-    --surface 600ms var(--ease-out), --surface-2 600ms var(--ease-out), --slip 600ms var(--ease-out),
-    --ink 600ms var(--ease-out), --body 600ms var(--ease-out), --muted 600ms var(--ease-out),
-    --rule 600ms var(--ease-out), --rule-strong 600ms var(--ease-out), --accent 600ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root,
-  [data-theme] {
-    transition: none;
-  }
 }
 
 @layer base {
@@ -137,6 +121,12 @@
   html:not(.lenis) {
     scroll-behavior: smooth;
   }
+}
+
+/* In the masthead only movement animates; colours cut, so the paper/ink swap never passes through grey. */
+.masthead,
+.masthead * {
+  transition-property: transform, opacity;
 }
 
 /* Lenis' own rules, inlined. */

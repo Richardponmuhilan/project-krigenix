@@ -9,7 +9,6 @@ import { FounderSection } from './components/sections/FounderSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { WhySection } from './components/sections/WhySection';
-import { useChapterTheme } from './hooks/useChapterTheme';
 import { scrollToTarget, startSmoothScroll } from './utils/smoothScroll';
 import { GENERAL_ENQUIRY, type EnquiryMode } from './utils/whatsapp';
 
@@ -32,7 +31,6 @@ export default function App() {
   }, []);
 
   useEffect(() => startSmoothScroll(), []);
-  useChapterTheme('approach');
 
   // Runs after the commit, so the mobile drawer has already released its scroll lock.
   useEffect(() => {

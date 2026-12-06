@@ -21,7 +21,9 @@ function Plate({ stage, index, active }: { stage: ApproachStage; index: number; 
   return (
     <article
       aria-labelledby={`stage-${index}-title`}
-      className="relative grid shrink-0 grid-cols-[auto_1fr] gap-x-10 border-y border-rule py-10 sm:py-12"
+      className={`relative grid shrink-0 grid-cols-[auto_1fr] gap-x-10 border-y border-rule py-10 transition-opacity duration-500 sm:py-12 ${
+        active ? 'opacity-100' : 'opacity-60'
+      }`}
       style={{ width: 'min(76vw, 820px)' }}
     >
       <p

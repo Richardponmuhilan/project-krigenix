@@ -20,24 +20,25 @@ export function Footer() {
 
   return (
     <footer ref={footerRef} data-theme="dark" className="bg-surface text-body">
+      {/* Compact on wide screens: at the very bottom of a 720px-tall window the whole masthead clears the navbar. */}
       <div className="container-page">
-        <div className="grid grid-cols-1 gap-10 border-b border-rule pt-20 pb-14 sm:grid-cols-2 sm:pt-24 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-5">
+        <div className="grid grid-cols-1 gap-10 border-b border-rule pt-20 pb-12 sm:grid-cols-2 sm:pt-24 lg:grid-cols-12 lg:gap-x-12 lg:pt-14 lg:pb-10">
+          <div className="sm:col-span-2 lg:col-span-4">
             <p className="font-serif text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.1] tracking-[-0.015em] text-ink">
               {siteConfig.tagline}
             </p>
             <p className="folio mt-4">{siteConfig.disciplines.join(' · ')}</p>
-            <p className="mt-4 text-sm text-body italic">{siteConfig.subTagline}</p>
+            <p className="mt-3 text-sm text-body italic">{siteConfig.subTagline}</p>
           </div>
 
           <nav aria-labelledby="footer-nav-title" className="lg:col-span-3">
             <h2 id="footer-nav-title" className="folio font-sans">
               Index
             </h2>
-            <ul className="mt-3">
+            <ul className="mt-3 lg:grid lg:grid-cols-2 lg:gap-x-6">
               {footerNav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="ink-link inline-flex min-h-11 items-center text-sm text-ink">
+                  <a href={item.href} className="ink-link inline-flex min-h-11 items-center text-sm text-ink lg:min-h-8">
                     {item.label}
                   </a>
                 </li>
@@ -45,9 +46,9 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <h2 className="folio font-sans">Correspondence</h2>
-            <dl className="mt-4 flex flex-col gap-4 text-sm">
+            <dl className="mt-4 grid grid-cols-1 gap-4 text-sm lg:grid-cols-2 lg:gap-x-8">
               <div>
                 <dt className="text-muted">Instagram</dt>
                 <dd>
@@ -66,7 +67,8 @@ export function Footer() {
                   </a>
                 </dd>
               </div>
-              <div>
+              {/* The address is one long word: it gets the full width rather than breaking mid-word. */}
+              <div className="lg:col-span-2">
                 <dt className="text-muted">Email</dt>
                 <dd>
                   <a href={`mailto:${siteConfig.email}`} className="ink-link break-all text-ink">
@@ -80,10 +82,10 @@ export function Footer() {
               </div>
             </dl>
           </div>
-      </div>
+        </div>
       </div>
 
-      <div className="container-page overflow-hidden pt-10" aria-hidden="true">
+      <div className="container-page overflow-hidden pt-8 lg:pt-6" aria-hidden="true">
         {/* The name returns edge to edge, rising out of the page's last margin. */}
         <motion.p
           className="footer-word font-sans leading-[0.82] font-semibold tracking-[-0.05em] whitespace-nowrap text-ink select-none"
@@ -95,7 +97,7 @@ export function Footer() {
       </div>
 
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-3 border-t border-rule py-6 text-xs text-muted sm:flex-row">
+        <div className="flex flex-col justify-between gap-3 border-t border-rule py-5 text-xs text-muted sm:flex-row">
           <p>
             © {YEAR} {siteConfig.brandName}. All rights reserved.
           </p>

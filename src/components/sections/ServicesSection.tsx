@@ -19,7 +19,7 @@ export function ServicesSection({ onEnquire }: ServicesSectionProps) {
   };
 
   return (
-    <section id="services" aria-labelledby="services-title" className="border-t border-rule py-24 sm:py-32 lg:py-40">
+    <section id="services" aria-labelledby="services-title" className="border-t border-rule pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24">
       <div className="container-page">
         <motion.div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12" {...inView} variants={stagger()}>
           <div className="lg:col-span-7">

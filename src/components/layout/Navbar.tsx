@@ -10,7 +10,7 @@ interface NavbarProps {
   onBookCall: () => void;
 }
 
-/** True while the masthead sits over one of the ink-printed parts of the page. */
+/** True while the line at y = probe (the masthead's bottom edge) crosses one of the ink-printed parts of the page. */
 function overInk(probe: number): boolean {
   return [document.getElementById('approach'), document.querySelector('footer')].some((el) => {
     if (!el) return false;
@@ -34,7 +34,7 @@ export function Navbar({ onBookCall }: NavbarProps) {
     const measure = () => {
       frame = 0;
       setScrolled(window.scrollY > 24);
-      setInked(overInk((headerRef.current?.offsetHeight ?? 80) / 2));
+      setInked(overInk((headerRef.current?.offsetHeight ?? 80) - 1));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -66,8 +66,9 @@ export function Navbar({ onBookCall }: NavbarProps) {
     <header
       ref={headerRef}
       data-theme={theme}
-      className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? 'border-rule bg-surface/95' : 'border-transparent bg-transparent'
+      // Opaque once scrolled, and no colour transition: the paper/ink swap is a clean cut with no grey in between.
+      className={`masthead fixed inset-x-0 top-0 z-40 border-b ${
+        scrolled || open ? 'border-rule bg-surface' : 'border-transparent bg-transparent'
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
