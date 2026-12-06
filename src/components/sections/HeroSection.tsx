@@ -35,7 +35,8 @@ export function HeroSection({ onBuildBrand }: HeroSectionProps) {
       ref={sectionRef}
       id="home"
       aria-labelledby="hero-title"
-      className="flex min-h-[100svh] flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-12"
+      // overflow-x-clip: the drifting lines may pass the screen edge, never widen the page.
+      className="flex min-h-[100svh] flex-col justify-between overflow-x-clip pt-20 pb-8 sm:pt-24 sm:pb-12"
     >
       <div className="container-page">
         <div className="folio flex items-center justify-between gap-6 border-b border-rule pb-3.5">

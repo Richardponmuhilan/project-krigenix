@@ -67,6 +67,8 @@
     background-color: var(--surface);
     /* Anchors and keyboard focus stop a little below the fixed masthead. */
     scroll-padding-top: 6rem;
+    /* Nothing may widen the page (clip, unlike hidden, keeps position: sticky working). */
+    overflow-x: clip;
   }
 
   body {
@@ -187,7 +189,7 @@ html.lenis body {
   /* The name at the full inner width of the container: inner width divided by the word's width in em. */
   .footer-word {
     --pad: 1.25rem;
-    font-size: calc((min(100vw, 1320px) - 2 * var(--pad)) / 3.745);
+    font-size: calc((min(100vw, 1320px) - 2 * var(--pad)) / 3.885);
     margin-bottom: -0.1em;
   }
   @media (width >= 40rem) {

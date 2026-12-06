@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackToTop } from './components/layout/BackToTop';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { AboutSection } from './components/sections/AboutSection';
@@ -75,6 +76,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </MotionConfig>
   );
 }
