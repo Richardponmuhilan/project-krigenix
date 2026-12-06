@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/*
+ * Every colour is a registered custom property, so a theme flip animates the values themselves:
+ * the whole page turns from paper to ink at once, with no per-element transitions to keep in sync.
+ */
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #f2ede4; }
+@property --surface-2 { syntax: "<color>"; inherits: true; initial-value: #eae3d7; }
+@property --slip { syntax: "<color>"; inherits: true; initial-value: #e5ddd0; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #121110; }
+@property --body { syntax: "<color>"; inherits: true; initial-value: #3d3934; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #5e5850; }
+@property --rule { syntax: "<color>"; inherits: true; initial-value: rgb(18 17 16 / 0.14); }
+@property --rule-strong { syntax: "<color>"; inherits: true; initial-value: rgb(18 17 16 / 0.42); }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #1c4ed8; }
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-slip: var(--slip);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+}
+
+@theme {
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Paper (default) and ink. A section or the navbar can carry its own theme with data-theme. */
+:root,
+[data-theme="light"] {
+  --surface: #f2ede4;
+  --surface-2: #eae3d7;
+  --slip: #e5ddd0;
+  --ink: #121110;
+  --body: #3d3934;
+  --muted: #5e5850;
+  --rule: rgb(18 17 16 / 0.14);
+  --rule-strong: rgb(18 17 16 / 0.42);
+  --accent: #1c4ed8;
+}
+
+:root[data-chapter-theme="dark"],
+[data-theme="dark"] {
+  --surface: #121110;
+  --surface-2: #1b1a18;
+  --slip: #1e1c1a;
+  --ink: #f2ede4;
+  --body: #d8d1c7;
+  --muted: #b2aba0;
+  --rule: rgb(242 237 228 / 0.16);
+  --rule-strong: rgb(242 237 228 / 0.45);
+  --accent: #4b83ff;
+}
+
+:root,
+[data-theme] {
+  transition:
+    --surface 600ms var(--ease-out), --surface-2 600ms var(--ease-out), --slip 600ms var(--ease-out),
+    --ink 600ms var(--ease-out), --body 600ms var(--ease-out), --muted 600ms var(--ease-out),
+    --rule 600ms var(--ease-out), --rule-strong 600ms var(--ease-out), --accent 600ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme] {
+    transition: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--surface);
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.68;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Printed-paper grain: a fixed monochrome noise sheet, never in the pointer's way. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.03;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Lenis' own rules, inlined. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (width >= 40rem) {
+    .container-page { padding-inline: 2rem; }
+  }
+  @media (width >= 64rem) {
+    .container-page { padding-inline: 3.5rem; }
+  }
+
+  /* Small tracked folio type: chapter names, captions, the hero's running heads. */
+  .folio {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Body prose. */
+  .prose-body {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--body);
+  }
+  @media (width >= 40rem) {
+    .prose-body { font-size: 1.0625rem; }
+  }
+
+  /* The name at the full inner width of the container: inner width divided by the word's width in em. */
+  .footer-word {
+    --pad: 1.25rem;
+    font-size: calc((min(100vw, 1320px) - 2 * var(--pad)) / 3.745);
+    margin-bottom: -0.1em;
+  }
+  @media (width >= 40rem) {
+    .footer-word { --pad: 2rem; }
+  }
+  @media (width >= 64rem) {
+    .footer-word { --pad: 3.5rem; }
+  }
+
+  /* Editorial text link: a hairline underline that darkens, then turns cobalt on hover. */
+  .ink-link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 200ms ease, color 200ms ease;
+  }
+  .ink-link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
