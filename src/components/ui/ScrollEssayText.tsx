@@ -8,9 +8,12 @@ interface Word {
   italic: boolean;
 }
 
+/** Every word is at full ink by this point of the scroll range, leaving a margin before its end. */
+const INKED_BY = 0.9;
+
 function InkedWord({ word, index, count, progress }: { word: Word; index: number; count: number; progress: MotionValue<number> }) {
-  const start = index / count;
-  const opacity = useTransform(progress, [start, Math.min(1, start + 2 / count)], [0.24, 1]);
+  const start = (index / count) * INKED_BY;
+  const opacity = useTransform(progress, [start, start + (2 / count) * INKED_BY], [0.24, 1]);
   const Tag = word.italic ? motion.em : motion.span;
   return <Tag style={{ opacity }}>{word.text} </Tag>;
 }
@@ -21,13 +24,15 @@ interface ScrollEssayTextProps {
 }
 
 /**
- * A statement whose words ink in as it is scrolled toward the middle of the screen; fully printed by then.
- * Screen readers get the sentence whole, and under reduced motion it is simply printed.
+ * A statement whose words ink in as it rises up the screen, fully printed by the time its last line is
+ * about 72% of the way down. Landing on #about from the navbar puts that line at roughly 49–61%, so a
+ * reader who jumps straight there finds it already printed. Screen readers get the sentence whole, and
+ * under reduced motion it is simply printed.
  */
 export function ScrollEssayText({ runs, className = '' }: ScrollEssayTextProps) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.55'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.92', 'end 0.7'] });
   const words: Word[] = runs.flatMap((run) =>
     run.text
       .split(' ')

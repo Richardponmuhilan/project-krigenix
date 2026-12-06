@@ -1,4 +1,3 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { primaryNav, sectionIds } from '../../data/content';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -25,17 +24,20 @@ export function Navbar({ onBookCall }: NavbarProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const active = useActiveSection(sectionIds);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30, restDelta: 0.001 });
+  const progressRef = useRef<HTMLDivElement>(null);
 
-  // Paper/ink and transparent/opaque are written straight onto the header inside the scroll callback,
-  // so the flip lands on the very frame an ink band meets the header's bottom edge (no React render between).
+  // Paper/ink, transparent/opaque and the progress line are written straight onto the header inside the
+  // scroll callback, so they land on the very frame the page moves (no React render, no spring between).
   useEffect(() => {
     const header = headerRef.current;
-    if (!header) return;
+    const bar = progressRef.current;
+    if (!header || !bar) return;
     const sync = () => {
       header.dataset.scrolled = String(window.scrollY > 24);
       header.dataset.navTheme = overInk(header.offsetHeight - 1) ? 'ink' : 'paper';
+      const span = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = span > 0 ? Math.min(1, Math.max(0, window.scrollY / span)) : 0;
+      bar.style.transform = `scaleX(${progress.toFixed(4)})`;
     };
     sync();
     const off = onScrollFrame(sync);
@@ -116,11 +118,11 @@ export function Navbar({ onBookCall }: NavbarProps) {
         </div>
       </div>
 
-      {/* Reading progress through the whole page. */}
-      <motion.div
+      {/* Reading progress through the whole page, written from the scroll callback above. */}
+      <div
+        ref={progressRef}
         aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-[1.5px] origin-left bg-accent"
-        style={{ scaleX: progress }}
+        className="absolute inset-x-0 -bottom-px h-[1.5px] origin-left bg-accent [transform:scaleX(0)]"
       />
 
       <MobileDrawer open={open} onClose={closeDrawer} onBookCall={bookCall} />
