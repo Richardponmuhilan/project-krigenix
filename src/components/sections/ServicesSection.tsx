@@ -4,6 +4,7 @@ import { services, servicesIntro } from '../../data/content';
 import { EASE_OUT, inView, rise, stagger } from '../../utils/motion';
 import { Folio } from '../ui/Folio';
 import { Runs } from '../ui/Runs';
+import { Arrow } from '../ui/LinkMarks';
 
 interface ServicesSectionProps {
   onEnquire: (service: string) => void;
@@ -112,9 +113,9 @@ export function ServicesSection({ onEnquire }: ServicesSectionProps) {
                           <a
                             href="#contact"
                             onClick={(event) => enquire(event, service.title)}
-                            className="ink-link mt-6 inline-flex min-h-11 items-center text-sm font-medium text-ink"
+                            className="ink-link mt-6 inline-flex min-h-11 items-center gap-[0.3em] text-sm font-medium text-ink"
                           >
-                            Discuss this area →
+                            Discuss this area <Arrow glyph="→" />
                           </a>
                         </div>
                       </div>

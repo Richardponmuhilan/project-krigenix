@@ -5,6 +5,7 @@ import { inView, rise, stagger } from '../../utils/motion';
 import { FounderPlate } from '../ui/FounderPlate';
 import { Folio } from '../ui/Folio';
 import { Runs } from '../ui/Runs';
+import { Arrow, NewTab } from '../ui/LinkMarks';
 
 export function FounderSection() {
   const { namePlaceholder, role, bioPlaceholder } = siteConfig.founder;
@@ -44,12 +45,13 @@ export function FounderSection() {
             {beforeHandle}
             <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className="ink-link text-ink">
               {siteConfig.instagramHandle}
+              <NewTab />
             </a>
             {afterHandle}
           </motion.p>
 
           <motion.p
-            className="mt-6 max-w-[58ch] border-l-2 border-accent/50 py-1 pl-5 text-[15px] text-[#4a453f] italic"
+            className="mt-6 max-w-[58ch] border-l-2 border-accent/50 py-1 pl-5 text-[15px] text-body italic"
             variants={rise}
           >
             {bioPlaceholder}
@@ -62,7 +64,8 @@ export function FounderSection() {
               rel="noopener noreferrer"
               className="mt-8 inline-flex min-h-11 items-end gap-2 border-b border-ink pb-1 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
             >
-              Watch founder insights on {siteConfig.instagramHandle} ↗
+              Watch founder insights on {siteConfig.instagramHandle} <Arrow glyph="↗" />
+              <NewTab />
             </a>
           </motion.div>
         </motion.div>

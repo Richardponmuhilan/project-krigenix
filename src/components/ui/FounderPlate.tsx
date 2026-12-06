@@ -15,7 +15,11 @@ export function FounderPlate() {
   const plateDrift = useTransform(scrollYProgress, [0, 1], [-10, 10]);
 
   return (
-    <div ref={frameRef} className="relative aspect-[3/4] w-full max-w-[440px] overflow-hidden bg-[#1b1a18]">
+    <div
+      ref={frameRef}
+      data-theme="dark"
+      className="relative aspect-[3/4] w-full max-w-[440px] overflow-hidden bg-surface-2"
+    >
       {portraitSrc ? (
         <motion.img
           src={portraitSrc}
@@ -28,8 +32,7 @@ export function FounderPlate() {
         <motion.div
           role="img"
           aria-label="Founder portrait placeholder"
-          data-theme="dark"
-          className="absolute inset-5 flex flex-col items-center justify-center border border-[#f2ede4]/[0.14] text-center"
+          className="absolute inset-5 flex flex-col items-center justify-center border border-rule text-center"
           style={reduce ? undefined : { y: plateDrift }}
         >
           <span aria-hidden="true" className="h-6 w-[1.5px] bg-accent" />

@@ -13,7 +13,9 @@ interface FolioProps {
 export function Folio({ chapter, label, variants, className = '' }: FolioProps) {
   return (
     <motion.p className={`flex items-baseline gap-3 ${className}`} variants={variants}>
-      <span className="font-serif text-[1.125rem] leading-none text-ink italic">{chapter}</span>
+      <span aria-hidden="true" className="font-serif text-[1.125rem] leading-none text-ink italic">
+        {chapter}
+      </span>
       <span className="folio">{label}</span>
     </motion.p>
   );

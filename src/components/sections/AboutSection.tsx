@@ -43,7 +43,9 @@ export function AboutSection() {
               className="border-t border-rule-strong/50 pt-5 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-3"
             >
               <h3 className="flex items-baseline gap-3 text-[1.75rem] leading-[1.1] tracking-[-0.015em] whitespace-nowrap">
-                <span className="text-muted italic">{item.numeral}</span>
+                <span aria-hidden="true" className="text-muted italic">
+                  {item.numeral}
+                </span>
                 {item.title}
               </h3>
               <p className="prose-body mt-3 max-w-[34ch] md:mt-0">{item.line}</p>

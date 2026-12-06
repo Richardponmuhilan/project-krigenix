@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import { NewTab } from './LinkMarks';
 
 type Variant = 'solid' | 'accent' | 'outline';
 
@@ -45,6 +46,7 @@ export function Button(props: ButtonProps) {
     return (
       <a {...rest} {...externalProps} className={classes}>
         {children}
+        {external && <NewTab />}
       </a>
     );
   }

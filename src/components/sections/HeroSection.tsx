@@ -4,6 +4,7 @@ import { siteConfig } from '../../config/site';
 import { hero } from '../../data/content';
 import { EASE_OUT } from '../../utils/motion';
 import { Button } from '../ui/Button';
+import { Arrow, NewTab } from '../ui/LinkMarks';
 
 interface HeroSectionProps {
   onBuildBrand: () => void;
@@ -47,6 +48,7 @@ export function HeroSection({ onBuildBrand }: HeroSectionProps) {
             className="ink-link -my-4 inline-flex min-h-11 items-center"
           >
             {siteConfig.instagramHandle}
+            <NewTab />
           </a>
         </div>
       </div>
@@ -91,8 +93,8 @@ export function HeroSection({ onBuildBrand }: HeroSectionProps) {
             <Button href="#contact" onClick={(event) => go(event, onBuildBrand)}>
               Build your brand
             </Button>
-            <a href="#approach" className="ink-link inline-flex min-h-11 items-center text-sm font-medium text-ink">
-              Explore our approach ↓
+            <a href="#approach" className="ink-link inline-flex min-h-11 items-center gap-[0.3em] text-sm font-medium text-ink">
+              Explore our approach <Arrow glyph="↓" />
             </a>
           </div>
           <p className="folio hidden justify-end lg:col-span-2 lg:flex">Scroll to read</p>

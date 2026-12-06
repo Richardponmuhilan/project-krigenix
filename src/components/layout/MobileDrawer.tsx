@@ -6,6 +6,7 @@ import { EASE_OUT } from '../../utils/motion';
 import { setSmoothScrollPaused } from '../../utils/smoothScroll';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { Button } from '../ui/Button';
+import { Arrow, NewTab } from '../ui/LinkMarks';
 
 interface MobileDrawerProps {
   open: boolean;
@@ -86,17 +87,19 @@ export function MobileDrawer({ open, onClose, onBookCall }: MobileDrawerProps) {
                   href={buildWhatsAppUrl(siteConfig.whatsapp.phoneNumber, siteConfig.whatsapp.defaultMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ink-link inline-flex min-h-11 items-center text-ink"
+                  className="ink-link inline-flex min-h-11 items-center gap-[0.3em] text-ink"
                 >
-                  Message on WhatsApp ↗
+                  Message on WhatsApp <Arrow glyph="↗" />
+                  <NewTab />
                 </a>
                 <a
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ink-link inline-flex min-h-11 items-center text-ink"
+                  className="ink-link inline-flex min-h-11 items-center gap-[0.3em] text-ink"
                 >
-                  {siteConfig.instagramHandle} ↗
+                  {siteConfig.instagramHandle} <Arrow glyph="↗" />
+                  <NewTab />
                 </a>
               </div>
             </div>

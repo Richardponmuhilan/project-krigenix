@@ -4,6 +4,7 @@ import { siteConfig } from '../../config/site';
 import { footerNav } from '../../data/content';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { LogoX } from '../ui/BrandMark';
+import { Arrow, NewTab } from '../ui/LinkMarks';
 
 const YEAR = new Date().getFullYear();
 
@@ -51,7 +52,8 @@ export function Footer() {
                 <dt className="text-muted">Instagram</dt>
                 <dd>
                   <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className="ink-link text-ink">
-                    {siteConfig.instagramHandle} ↗
+                    {siteConfig.instagramHandle} <Arrow glyph="↗" />
+                    <NewTab />
                   </a>
                 </dd>
               </div>
@@ -60,6 +62,7 @@ export function Footer() {
                 <dd>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="ink-link text-ink">
                     {siteConfig.whatsapp.displayNumber}
+                    <NewTab />
                   </a>
                 </dd>
               </div>

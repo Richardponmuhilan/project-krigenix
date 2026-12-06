@@ -29,7 +29,9 @@ export function WhySection() {
               variants={stagger(0.05)}
             >
               <motion.h3 className="flex items-baseline gap-4 text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.1]" variants={rise}>
-                <span className="text-[1.125rem] text-muted italic">{value.numeral}</span>
+                <span aria-hidden="true" className="text-[1.125rem] text-muted italic">
+                  {value.numeral}
+                </span>
                 {value.title}
               </motion.h3>
               <motion.p className="prose-body mt-4 max-w-[46ch]" variants={rise}>

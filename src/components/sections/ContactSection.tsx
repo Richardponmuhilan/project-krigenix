@@ -12,6 +12,7 @@ import {
 import { Button } from '../ui/Button';
 import { Folio } from '../ui/Folio';
 import { Runs } from '../ui/Runs';
+import { Arrow, NewTab } from '../ui/LinkMarks';
 
 interface ContactSectionProps {
   mode: EnquiryMode;
@@ -56,8 +57,10 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 const fieldClass =
-  'mt-1 block w-full rounded-none border-0 border-b border-rule-strong/60 bg-transparent px-0 py-3 text-base text-ink ' +
-  'placeholder:text-muted/65 transition-colors duration-200 focus:border-accent focus:outline-none';
+  'mt-1 block w-full rounded-none border-0 border-b border-ink/55 bg-transparent px-0 py-3 text-base text-ink ' +
+  'placeholder:text-muted placeholder:italic transition-[border-color,box-shadow] duration-200 ' +
+  // A 2px cobalt rule on focus: the 1px border plus a 1px inset shadow, so nothing below moves.
+  'focus:border-accent focus:shadow-[inset_0_-1px_0_0_var(--accent)] focus:outline-none';
 
 const labelClass = 'text-[13px] font-medium text-ink';
 
@@ -129,7 +132,7 @@ export function ContactSection({
           </motion.p>
           <motion.div variants={rise}>
             <Button href={directUrl} external className="mt-8">
-              Enquire on WhatsApp ↗
+              Enquire on WhatsApp <Arrow glyph="↗" />
             </Button>
           </motion.div>
 
@@ -139,6 +142,7 @@ export function ContactSection({
               <dd>
                 <a href={directUrl} target="_blank" rel="noopener noreferrer" className="ink-link text-ink">
                   {siteConfig.whatsapp.displayNumber}
+                  <NewTab />
                 </a>
               </dd>
             </div>
@@ -147,6 +151,7 @@ export function ContactSection({
               <dd>
                 <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className="ink-link text-ink">
                   {siteConfig.instagramHandle}
+                  <NewTab />
                 </a>
               </dd>
             </div>
@@ -232,7 +237,7 @@ export function ContactSection({
                       onChange={() => onFocusChange(option)}
                       className="peer sr-only"
                     />
-                    <span className="inline-flex min-h-11 items-center rounded-none border border-rule-strong/60 px-3.5 py-2 text-xs text-ink transition-colors duration-200 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink sm:text-[13px]">
+                    <span className="inline-flex min-h-11 items-center rounded-none border border-ink/55 px-3.5 py-2 text-xs text-ink transition-colors duration-200 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink sm:text-[13px]">
                       {option}
                     </span>
                   </label>
@@ -292,7 +297,7 @@ export function ContactSection({
               <p
                 ref={previewRef}
                 aria-labelledby="enquiry-preview-label"
-                className="mt-3 text-[13px] leading-relaxed whitespace-pre-wrap text-[#2c2824]"
+                className="mt-3 text-[13px] leading-relaxed whitespace-pre-wrap text-body"
               >
                 {message}
               </p>
@@ -300,7 +305,7 @@ export function ContactSection({
 
             <div className="flex flex-wrap items-center gap-4">
               <Button href={whatsappUrl} external variant="accent">
-                {mode === 'discovery' ? 'Request discovery call on WhatsApp ↗' : 'Continue on WhatsApp ↗'}
+                {mode === 'discovery' ? 'Request discovery call on WhatsApp' : 'Continue on WhatsApp'} <Arrow glyph="↗" />
               </Button>
               <Button variant="outline" onClick={copy}>
                 {copyState === 'copied' ? 'Copied' : 'Copy message'}

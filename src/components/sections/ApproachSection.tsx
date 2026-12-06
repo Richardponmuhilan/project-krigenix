@@ -6,6 +6,7 @@ import { inView, rise, stagger } from '../../utils/motion';
 import { scrollToTarget } from '../../utils/smoothScroll';
 import { Folio } from '../ui/Folio';
 import { Runs } from '../ui/Runs';
+import { Arrow } from '../ui/LinkMarks';
 
 const count = approach.stages.length;
 
@@ -151,7 +152,9 @@ function Lookbook() {
             <div aria-hidden="true" className="h-px bg-rule">
               <motion.div className="h-px origin-left bg-accent" style={{ scaleX: smooth }} />
             </div>
-            <p className="folio mt-3">Scroll vertically to read across →</p>
+            <p className="folio mt-3">
+              Scroll vertically to read across <Arrow glyph="→" />
+            </p>
           </div>
         </div>
       </div>
