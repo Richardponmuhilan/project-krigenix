@@ -9,7 +9,7 @@ import { FounderSection } from './components/sections/FounderSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { WhySection } from './components/sections/WhySection';
-import { scrollToTarget, startSmoothScroll } from './utils/smoothScroll';
+import { scrollToHashOnLoad, scrollToTarget, startSmoothScroll } from './utils/smoothScroll';
 import { GENERAL_ENQUIRY, type EnquiryMode } from './utils/whatsapp';
 
 export interface EnquiryOptions {
@@ -30,7 +30,12 @@ export default function App() {
     setScrollRequest((n) => n + 1);
   }, []);
 
-  useEffect(() => startSmoothScroll(), []);
+  useEffect(() => {
+    const stop = startSmoothScroll();
+    // After fonts settle, so the target's position is final.
+    void document.fonts.ready.then(scrollToHashOnLoad);
+    return stop;
+  }, []);
 
   // Runs after the commit, so the mobile drawer has already released its scroll lock.
   useEffect(() => {

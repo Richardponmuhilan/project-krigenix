@@ -123,10 +123,13 @@
   }
 }
 
-/* In the masthead only movement animates; colours cut, so the paper/ink swap never passes through grey. */
+/*
+ * In the masthead only movement animates; colours cut, so the paper/ink swap never passes through grey.
+ * Tailwind v4 moves things with the individual translate/scale/rotate properties, so those are listed too.
+ */
 .masthead,
 .masthead * {
-  transition-property: transform, opacity;
+  transition-property: transform, translate, scale, rotate, opacity;
 }
 
 /* Lenis' own rules, inlined. */

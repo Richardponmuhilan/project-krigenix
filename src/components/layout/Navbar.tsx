@@ -105,7 +105,7 @@ export function Navbar({ onBookCall }: NavbarProps) {
 
         <div className="flex items-center gap-4">
           <span className="hidden sm:block">
-            <Button variant="outline" onClick={bookCall}>
+            <Button variant="outline" size="md" onClick={bookCall}>
               Book a call
             </Button>
           </span>

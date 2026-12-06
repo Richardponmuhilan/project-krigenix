@@ -12,7 +12,7 @@ import {
 import { Button } from '../ui/Button';
 import { Folio } from '../ui/Folio';
 import { Runs } from '../ui/Runs';
-import { Arrow, NewTab } from '../ui/LinkMarks';
+import { GlideArrow, NewTab, WhatsAppGlyph } from '../ui/LinkMarks';
 
 interface ContactSectionProps {
   mode: EnquiryMode;
@@ -63,6 +63,40 @@ const fieldClass =
   'focus:border-accent focus:shadow-[inset_0_-1px_0_0_var(--accent)] focus:outline-none';
 
 const labelClass = 'text-[13px] font-medium text-ink';
+
+/**
+ * The builder's primary action: a full-width ink bar split into label, caption and an arrow cell.
+ * On hover or keyboard focus a cobalt curtain sweeps in behind the paper type (6.3:1 on cobalt).
+ */
+function WhatsAppBar({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative flex min-h-14 w-full items-stretch overflow-hidden rounded-none bg-ink text-surface transition-transform duration-150 ease-(--ease-out) active:scale-[0.995] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-[320ms] ease-(--ease-out) group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+      />
+      <span className="relative flex flex-1 items-center gap-3 px-5 py-3 text-sm font-medium sm:px-6">
+        <WhatsAppGlyph />
+        {label}
+      </span>
+      <span
+        aria-hidden="true"
+        className="relative hidden items-center pr-6 text-[11px] font-medium tracking-[0.14em] text-surface/90 uppercase sm:inline-flex"
+      >
+        Pre-filled draft
+      </span>
+      <span className="relative flex w-14 shrink-0 items-center justify-center border-l border-surface/20 text-base">
+        <GlideArrow />
+      </span>
+      <NewTab />
+    </a>
+  );
+}
 
 export function ContactSection({
   mode,
@@ -131,8 +165,9 @@ export function ContactSection({
             {contact.lead}
           </motion.p>
           <motion.div variants={rise}>
-            <Button href={directUrl} external className="mt-8">
-              Enquire on WhatsApp <Arrow glyph="↗" />
+            {/* Outlined, so the builder's bar carries the primary weight; it still fills with ink on hover. */}
+            <Button href={directUrl} external variant="outline" className="mt-8">
+              Enquire on WhatsApp <GlideArrow />
             </Button>
           </motion.div>
 
@@ -303,16 +338,20 @@ export function ContactSection({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <Button href={whatsappUrl} external variant="accent">
-                {mode === 'discovery' ? 'Request discovery call on WhatsApp' : 'Continue on WhatsApp'} <Arrow glyph="↗" />
-              </Button>
-              <Button variant="outline" onClick={copy}>
-                {copyState === 'copied' ? 'Copied' : 'Copy message'}
-              </Button>
-              <a href={mailtoUrl} className="ink-link inline-flex min-h-11 items-center text-sm text-ink">
-                Send by email instead
-              </a>
+            {/* The primary action spans the slip above it; the quieter alternatives sit on their own row. */}
+            <div className="-mt-4 flex flex-col gap-2">
+              <WhatsAppBar
+                href={whatsappUrl}
+                label={mode === 'discovery' ? 'Request discovery call on WhatsApp' : 'Continue on WhatsApp'}
+              />
+              <div className="flex flex-wrap items-center gap-x-8">
+                <button type="button" onClick={copy} className="ink-link inline-flex min-h-11 items-center text-sm text-ink">
+                  {copyState === 'copied' ? 'Copied' : 'Copy message'}
+                </button>
+                <a href={mailtoUrl} className="ink-link inline-flex min-h-11 items-center text-sm text-ink">
+                  Send by email instead
+                </a>
+              </div>
             </div>
 
             <p aria-live="polite" className="-mt-4 min-h-5 text-[13px] text-muted">

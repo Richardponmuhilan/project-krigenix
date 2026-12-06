@@ -23,6 +23,19 @@ export function scrollToTarget(target: HTMLElement | number) {
   }
 }
 
+/**
+ * Honours a deep link such as /#contact. The browser looks for the target before React has rendered it,
+ * so the jump is made once the page exists: instantly, since the visitor asked to start there.
+ */
+export function scrollToHashOnLoad() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  const target = id ? document.getElementById(id) : null;
+  if (!target || id === 'home') return;
+  const y = target.getBoundingClientRect().top + window.scrollY - marginOf(target);
+  // Native and instant: Lenis may not have measured the page yet, and it follows native scrolls anyway.
+  window.scrollTo({ top: y, behavior: 'instant' });
+}
+
 /** Freezes inertia scrolling while an overlay (the mobile drawer) holds the page. */
 export function setSmoothScrollPaused(paused: boolean) {
   if (!lenis) return;
